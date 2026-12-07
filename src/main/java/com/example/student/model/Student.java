@@ -10,7 +10,8 @@ import lombok.Setter;
 @Table(name = "students")
 public class Student {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @SequenceGenerator(name = "students_sequence", sequenceName = "students_seq", allocationSize = 50)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "students_sequence")
     private Long id;
     @Column(name = "name")
     private String name;
